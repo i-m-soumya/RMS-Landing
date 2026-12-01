@@ -90,7 +90,7 @@ export default function LandingPage() {
           content="QR code menu for restaurants, digital menu ordering system, restaurant table ordering software, contactless QR menu India, restaurant SaaS software India, WhatsApp ordering for restaurants"
         />
         <meta name="robots" content="index, follow, max-image-preview:large" />
-        <meta name="theme-color" content="#f7f1e8" />
+        <meta name="theme-color" content="#1E1B4B" />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />

@@ -8,7 +8,7 @@ interface ReviewCardProps {
 
 export default function ReviewCard({ name, role, rating, text, color }: ReviewCardProps) {
   return (
-    <div className="feature-card bg-white rounded-2xl p-4 shadow-card border border-brand-border/30 w-64 shrink-0 mr-4">
+    <div className="feature-card bg-white rounded-2xl p-4 shadow-card border border-brand-border hover:border-brand-border-tint w-64 shrink-0 mr-4">
       <div className="flex items-center gap-3 mb-3">
         <div
           className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0"

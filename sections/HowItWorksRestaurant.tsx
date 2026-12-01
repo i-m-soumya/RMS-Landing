@@ -10,7 +10,7 @@ const steps = [
 
 export default function HowItWorksRestaurant() {
   return (
-    <section id="how-it-works" className="py-16 bg-brand-bg">
+    <section id="how-it-works" className="py-16 bg-brand-surface">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
           <span className="text-xs font-semibold text-brand-accent uppercase tracking-wider">For Restaurant Owners</span>

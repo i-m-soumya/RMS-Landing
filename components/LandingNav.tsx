@@ -52,7 +52,7 @@ export default function LandingNav() {
                 {link.label}
               </button>
             ))}
-            <a href={SIGNUP_URL} className="h-9 px-5 bg-brand-accent text-white text-sm font-semibold rounded-xl hover:brightness-110 transition-all">Start free for 3 months</a>
+            <a href={SIGNUP_URL} className="h-9 px-5 bg-brand-primary text-white text-sm font-semibold rounded-xl hover:bg-brand-primary-hover focus-visible:bg-brand-primary-hover transition-colors">Start free for 3 months</a>
             <a href={LOGIN_URL} className="text-sm text-brand-sub hover:text-brand-text">Log in</a>
           </div>
 
@@ -71,7 +71,7 @@ export default function LandingNav() {
 
         {/* Mobile Menu */}
         <div id="mobile-navigation-menu" className={menuOpen ? 'mobile-nav-open' : 'mobile-nav-closed'}>
-          <div className="bg-white border-t border-brand-border/30 py-3 flex flex-col gap-1">
+          <div className="bg-white border-t border-brand-border py-3 flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <button
                 key={link.label}
@@ -82,7 +82,7 @@ export default function LandingNav() {
               </button>
             ))}
             <div className="px-4 pt-2 pb-1">
-              <a href={SIGNUP_URL} className="flex h-10 items-center justify-center rounded-xl bg-brand-accent text-sm font-semibold text-white">Start free for 3 months</a>
+              <a href={SIGNUP_URL} className="flex h-10 items-center justify-center rounded-xl bg-brand-primary text-sm font-semibold text-white hover:bg-brand-primary-hover focus-visible:bg-brand-primary-hover">Start free for 3 months</a>
               <a href={LOGIN_URL} className="mt-2 flex h-10 items-center justify-center rounded-xl text-sm font-semibold text-brand-text">Log in</a>
             </div>
           </div>

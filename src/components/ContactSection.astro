@@ -20,7 +20,7 @@ import { CONTACT_EMAIL } from '../config';
 
 <style>
   .contact-section {
-    background: var(--ivory-deep);
+    background: var(--surface);
     padding-block: clamp(72px, calc(7vw + 16px), 104px);
   }
 
@@ -37,7 +37,7 @@ import { CONTACT_EMAIL } from '../config';
 
   .contact-copy h2 {
     max-width: 460px;
-    color: #211914;
+    color: var(--text);
     font-size: clamp(2.4rem, 3.8vw, 3.125rem);
     font-weight: 650;
     line-height: 1.1;
@@ -45,61 +45,61 @@ import { CONTACT_EMAIL } from '../config';
   }
 
   .contact-copy > p:not(.eyebrow) {
-    color: #514A42;
+    color: var(--muted);
     font-size: 1rem;
     line-height: 1.65;
   }
 
   .contact-copy .contact-email {
-    color: var(--tomato-dark);
+    color: var(--primary-hover);
     font-size: 1.02rem;
     text-decoration: underline;
-    text-decoration-color: rgba(169,49,26,.35);
+    text-decoration-color: color-mix(in srgb, var(--primary-hover) 35.0%, transparent);
     text-underline-offset: 4px;
   }
 
   .contact-section :global(.contact-form) {
     gap: 18px;
-    border-color: #DED4C7;
+    border-color: var(--line);
     border-radius: 10px;
-    background: #FBF8F2;
+    background: var(--surface);
     padding: clamp(20px, 3vw, 32px);
-    box-shadow: 0 12px 32px rgba(34,26,19,.07);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--deep) 7.0%, transparent);
   }
 
   .contact-section :global(.contact-form h3) {
-    color: #211914;
+    color: var(--text);
     font-size: 1.3rem;
   }
 
   .contact-section :global(.contact-form label) {
     gap: 7px;
-    color: #514A42;
+    color: var(--muted);
     font-size: .88rem;
   }
 
   .contact-section :global(.contact-form input),
   .contact-section :global(.contact-form textarea) {
     min-height: 48px;
-    border-color: #CFC3B4;
+    border-color: var(--line);
     border-radius: 6px;
-    background: #FFFDFA;
-    color: #211914;
+    background: var(--white);
+    color: var(--text);
     font-size: .96rem;
     transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
   }
 
   .contact-section :global(.contact-form input:hover),
   .contact-section :global(.contact-form textarea:hover) {
-    border-color: #A99B8B;
+    border-color: var(--border-tint);
   }
 
   .contact-section :global(.contact-form input:focus),
   .contact-section :global(.contact-form textarea:focus) {
-    border-color: var(--tomato);
-    outline: 2px solid rgba(197,61,32,.18);
+    border-color: var(--primary);
+    outline: 2px solid color-mix(in srgb, var(--primary) 18.0%, transparent);
     outline-offset: 1px;
-    box-shadow: 0 0 0 3px rgba(197,61,32,.08);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 8.0%, transparent);
   }
 
   .contact-section :global(.contact-form textarea) {
@@ -107,11 +107,11 @@ import { CONTACT_EMAIL } from '../config';
   }
 
   .contact-section :global(.contact-form [aria-invalid="true"]) {
-    border-color: #C83D32;
+    border-color: var(--primary-hover);
   }
 
   .contact-section :global(.field-error) {
-    color: #A12E25;
+    color: var(--primary-hover);
     font-size: .82rem;
   }
 

@@ -3,7 +3,7 @@
 
 .landing-body {
   overflow-x: clip;
-  background: var(--page-bg);
+  background: var(--white);
   color: var(--text);
   font-family: var(--font-body);
 }
@@ -11,21 +11,25 @@
 .landing-body main > section:not(.landing-hero) {
   position: relative;
   overflow: hidden;
-  background: var(--page-bg);
+  background: var(--white);
   color: var(--text);
 }
 
 .landing-hero {
   position: relative;
   isolation: isolate;
-  background: radial-gradient(circle 600px at 100% 0%, rgba(37, 99, 235, .08), transparent 72%), linear-gradient(180deg, #FFFFFF 0%, #F1F6FF 100%);
+  background: var(--deep);
+  color: var(--white);
 }
 
 .landing-grid-glow { display: none; }
-.landing-kicker { color: var(--cyan-700); }
-.landing-primary-cta { background: var(--blue-600); color: #FFFFFF; }
-.landing-primary-cta:hover { background: var(--blue-700); }
-.landing-secondary-cta { border: 1px solid var(--border); background: var(--surface); color: var(--text); }
+.landing-kicker { color: var(--accent); }
+.landing-primary-cta { background: var(--primary); color: var(--white); }
+.landing-primary-cta:hover,
+.landing-primary-cta:focus-visible { background: var(--primary-hover); }
+.landing-secondary-cta { border: 1px solid var(--border-tint); background: var(--white); color: var(--primary); }
+.landing-secondary-cta:hover,
+.landing-secondary-cta:focus-visible { background: var(--tint); }
 
 .landing-stage {
   position: relative;
@@ -39,32 +43,38 @@
   position: relative;
   width: min(100%, 480px);
   overflow: hidden;
-  border: 1px solid rgba(255,255,255,.16);
+  border: 1px solid color-mix(in srgb, var(--white) 16%, transparent);
   border-radius: var(--radius-mockup);
-  background: var(--navy-700);
+  background: var(--deep);
   box-shadow: var(--card-shadow);
 }
 
-.console-topbar { display: flex; height: 40px; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,.12); padding-inline: 16px; }
+.console-topbar { display: flex; height: 40px; align-items: center; justify-content: space-between; border-bottom: 1px solid color-mix(in srgb, var(--white) 12%, transparent); padding-inline: 16px; }
 .console-dot { width: 7px; height: 7px; border-radius: 50%; }
-.console-content { padding: 20px; color: #FFFFFF; }
-.live-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid rgba(6,182,212,.45); border-radius: 999px; background: rgba(6,182,212,.12); padding: 6px 9px; color: var(--cyan-100); font: 500 9px var(--font-mono); }
-.live-pill span, .order-line { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan-500); }
+.console-content { padding: 20px; color: var(--white); }
+.live-pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid color-mix(in srgb, var(--success) 45%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--success) 12%, transparent); padding: 6px 9px; color: var(--white); font: 500 9px var(--font-mono); }
+.live-pill span, .order-line { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
 .console-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin-bottom: 15px; }
-.console-stat-grid > div, .console-order-card { border: 1px solid rgba(255,255,255,.12); border-radius: 11px; background: var(--navy-600); padding: 14px; }
-.console-label, .console-muted { color: rgba(255,255,255,.8); font-size: 10px; }
-.console-number { color: #FFFFFF; font: 500 24px var(--font-mono); }
-.console-up { color: var(--cyan-100); font-size: 10px; }
-.table-badge { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 8px; background: var(--blue-600); color: #FFFFFF; font: 500 10px var(--font-mono); }
+.console-stat-grid > div, .console-order-card { border: 1px solid color-mix(in srgb, var(--white) 12%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--white) 8%, var(--deep)); padding: 14px; }
+.console-label, .console-muted { color: color-mix(in srgb, var(--white) 80%, transparent); font-size: 10px; }
+.console-number { color: var(--white); font: 500 24px var(--font-mono); }
+.console-up { color: var(--success); font-size: 10px; }
+.table-badge { display: grid; width: 32px; height: 32px; place-items: center; border-radius: 8px; background: var(--primary); color: var(--white); font: 500 10px var(--font-mono); }
 .console-menu-row { display: flex; align-items: center; gap: 10px; padding-top: 11px; }
-.menu-thumb { width: 34px; height: 34px; border-radius: 8px; background: var(--cyan-500); }
-.landing-float-card { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 10px 12px; box-shadow: var(--card-shadow); }
+.menu-thumb { width: 34px; height: 34px; border-radius: 8px; background: var(--primary); }
+.landing-float-card { position: absolute; z-index: 3; display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--white); padding: 10px 12px; box-shadow: var(--card-shadow); }
 .landing-qr-card { top: 17%; right: 0; }
 .landing-seat-card { bottom: 13%; left: 0; }
-.seat-ring { display: grid; width: 32px; height: 32px; place-items: center; border: 2px solid var(--cyan-500); border-radius: 50%; color: var(--cyan-700); }
-.landing-qr-pattern { position: absolute; right: 0; bottom: 25%; display: grid; width: 96px; height: 96px; place-items: center; border-radius: 14px; background: var(--cyan-100); color: var(--navy-700); }
+.seat-ring { display: grid; width: 32px; height: 32px; place-items: center; border: 2px solid var(--primary); border-radius: 50%; color: var(--primary); }
+.landing-qr-pattern { position: absolute; right: 0; bottom: 25%; display: grid; width: 96px; height: 96px; place-items: center; border-radius: 14px; background: var(--tint); color: var(--primary); }
 .landing-orbit { display: none; }
-.landing-nav-scrolled { background: var(--navy-700); box-shadow: 0 4px 18px rgba(15,23,42,.2); }
+.landing-nav-scrolled { background: var(--deep); box-shadow: 0 4px 18px color-mix(in srgb, var(--deep) 20%, transparent); }
+
+.landing-body :focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.landing-body .landing-primary-cta:focus-visible,
+.landing-body .landing-secondary-cta:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.landing-body nav img,
+.landing-body footer img { filter: brightness(0) invert(1); }
 
 @media (max-width: 640px) {
   .landing-stage { min-height: 430px; }

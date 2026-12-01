@@ -59,13 +59,13 @@ export default function ReactNav({ links = [], logoUrl = '/favicon.svg', signupL
         </div>
 
         <div id="mobile-navigation-menu" className={menuOpen ? 'mobile-nav-open' : 'mobile-nav-closed'} aria-hidden={!menuOpen}>
-          <div className="border-t border-slate-200 bg-white py-3">
+          <div className="border-t border-brand-border bg-white py-3">
             {links.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={closeMenu}
-                className="mx-2 flex min-h-11 items-center rounded-lg px-4 text-sm font-medium text-slate-800 hover:bg-blue-50 focus-visible:outline"
+                className="mx-2 flex min-h-11 items-center rounded-lg px-4 text-sm font-medium text-brand-text hover:bg-brand-tint focus-visible:outline"
               >
                 {link.label}
               </a>

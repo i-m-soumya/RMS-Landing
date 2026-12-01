@@ -13,7 +13,7 @@ export default function HeroSection() {
             <h1 id="restro360-hero-heading" className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-semibold text-white leading-[0.95] tracking-[-0.04em] mb-5">
               {siteContent.hero.heading}
             </h1>
-            <p className="text-[#b8c5c4] text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
+            <p className="text-white/80 text-base sm:text-lg leading-relaxed mb-8 max-w-lg">
               {siteContent.hero.description}
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
@@ -24,9 +24,9 @@ export default function HeroSection() {
                 {siteContent.hero.secondaryCta} <ChevronRight size={17} />
               </a>
             </div>
-            <div className="flex flex-wrap gap-x-6 gap-y-3 mt-9 text-xs text-[#b8c5c4]">
+            <div className="flex flex-wrap gap-x-6 gap-y-3 mt-9 text-xs text-white/80">
               {siteContent.hero.benefits.map((item) => (
-                <span key={item} className="flex items-center gap-1.5"><Check size={14} className="text-[#06B6D4]" />{item}</span>
+                <span key={item} className="flex items-center gap-1.5"><Check size={14} className="text-white" />{item}</span>
               ))}
             </div>
           </div>
@@ -36,12 +36,12 @@ export default function HeroSection() {
             <div className="landing-orbit orbit-two" />
             <div className="landing-console float-animate">
               <div className="console-topbar">
-                <div className="flex items-center gap-2"><span className="console-dot bg-[#2563EB]" /><span className="console-dot bg-[#06B6D4]" /><span className="console-dot bg-white" /></div>
-                <span className="font-mono text-[10px] text-[#93a6a4]">{siteContent.hero.dashboardLabel}</span>
+                <div className="flex items-center gap-2"><span className="console-dot bg-brand-primary" /><span className="console-dot bg-white/70" /><span className="console-dot bg-white" /></div>
+                <span className="font-mono text-[10px] text-white/80">{siteContent.hero.dashboardLabel}</span>
               </div>
               <div className="console-content">
                 <div className="flex items-start justify-between mb-6">
-                  <div><p className="text-[10px] uppercase tracking-[0.2em] text-[#93a6a4]">Tonight at</p><h2 className="font-display text-2xl text-white">{siteContent.hero.dashboardTitle}</h2></div>
+                  <div><p className="text-[10px] uppercase tracking-[0.2em] text-white/80">Tonight at</p><h2 className="font-display text-2xl text-white">{siteContent.hero.dashboardTitle}</h2></div>
                   <div className="live-pill"><span /> {siteContent.hero.tableStatus}</div>
                 </div>
                 <div className="console-stat-grid">
@@ -49,14 +49,14 @@ export default function HeroSection() {
                   <div><p className="console-label">{siteContent.hero.avgTableTime}</p><p className="console-number">GST</p><span className="console-muted">Ready billing</span></div>
                 </div>
                 <div className="console-order-card">
-                  <div className="flex items-center justify-between mb-4"><div className="flex items-center gap-2"><span className="table-badge">QR</span><div><p className="text-sm text-white font-semibold">{siteContent.hero.newOrder}</p><p className="text-[10px] text-[#E2E8F0]">{siteContent.hero.justNow}</p></div></div><Sparkles size={16} className="text-[#06B6D4]" /></div>
-                  <div className="flex items-center gap-2 text-xs text-[#E2E8F0]"><span className="order-line" /><span>{siteContent.hero.kitchenNotified}</span><span className="ml-auto text-[#06B6D4]">{siteContent.hero.onTrack}</span></div>
+                  <div className="flex items-center justify-between mb-4"><div className="flex items-center gap-2"><span className="table-badge">QR</span><div><p className="text-sm text-white font-semibold">{siteContent.hero.newOrder}</p><p className="text-[10px] text-white/90">{siteContent.hero.justNow}</p></div></div><Sparkles size={16} className="text-white" /></div>
+                  <div className="flex items-center gap-2 text-xs text-white/90"><span className="order-line" /><span>{siteContent.hero.kitchenNotified}</span><span className="ml-auto text-white">{siteContent.hero.onTrack}</span></div>
                 </div>
-                <div className="console-menu-row"><div className="menu-thumb thumb-green" /><div><p className="text-xs text-white font-semibold">Menu and stock</p><p className="text-[10px] text-[#E2E8F0]">Availability alerts</p></div></div>
+                <div className="console-menu-row"><div className="menu-thumb thumb-green" /><div><p className="text-xs text-white font-semibold">Menu and stock</p><p className="text-[10px] text-white/90">Availability alerts</p></div></div>
               </div>
             </div>
-            <div className="landing-float-card landing-qr-card"><ScanLine size={22} className="text-[#06B6D4]" /><div><p className="text-xs text-white font-semibold">{siteContent.hero.scanToOrder}</p><p className="text-[10px] text-[#E2E8F0]">{siteContent.hero.noDownload}</p></div></div>
-            <div className="landing-float-card landing-seat-card"><div className="seat-ring">12</div><div><p className="text-xs text-white font-semibold">{siteContent.hero.table12}</p><p className="text-[10px] text-[#93a6a4]">{siteContent.hero.guestOrdering}</p></div></div>
+            <div className="landing-float-card landing-qr-card"><ScanLine size={22} className="text-brand-primary" /><div><p className="text-xs text-brand-deep font-semibold">{siteContent.hero.scanToOrder}</p><p className="text-[10px] text-brand-sub">{siteContent.hero.noDownload}</p></div></div>
+            <div className="landing-float-card landing-seat-card"><div className="seat-ring">12</div><div><p className="text-xs text-brand-deep font-semibold">{siteContent.hero.table12}</p><p className="text-[10px] text-brand-sub">{siteContent.hero.guestOrdering}</p></div></div>
             <div className="landing-qr-pattern"><QrCode size={70} /></div>
           </div>
         </div>

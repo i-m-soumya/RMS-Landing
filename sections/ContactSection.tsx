@@ -54,7 +54,7 @@ export default function ContactSection() {
 
   const inputClass = (field: keyof FormErrors) =>
     `w-full h-11 px-4 bg-brand-muted rounded-xl text-sm outline-none border-2 transition-all placeholder:text-brand-sub/60 ${
-      errors[field] && touched[field] ? 'border-brand-danger bg-red-50' : 'border-transparent focus:border-brand-accent focus:bg-white'
+      errors[field] && touched[field] ? 'border-brand-danger bg-brand-tint' : 'border-transparent focus:border-brand-primary focus:bg-white'
     }`;
 
   return (
@@ -103,12 +103,12 @@ export default function ContactSection() {
           {submitted ? (
             <div className="bg-brand-bg rounded-2xl p-8 text-center">
               <div className="w-16 h-16 bg-brand-success/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle size={32} className="text-brand-success" />
+                <CheckCircle size={32} className="text-brand-primary" />
               </div>
               <h3 className="font-bold text-xl text-brand-text mb-2">{siteContent.contact.successTitle}</h3>
               <p className="text-sm text-brand-sub mb-5">{siteContent.contact.successText}</p>
               <button onClick={() => { setSubmitted(false); setForm({ name: '', restaurantName: '', mobile: '', email: '', message: '' }); setTouched({}); }}
-                className="h-10 px-5 bg-brand-accent text-white rounded-xl text-sm font-semibold hover:brightness-110 transition-all">
+                className="h-10 px-5 bg-brand-primary text-white rounded-xl text-sm font-semibold hover:bg-brand-primary-hover focus-visible:bg-brand-primary-hover transition-colors">
                 {siteContent.contact.successButton}
               </button>
             </div>
@@ -143,7 +143,7 @@ export default function ContactSection() {
                 className="w-full px-4 py-3 bg-brand-muted rounded-xl text-sm outline-none border-2 border-transparent focus:border-brand-accent focus:bg-white transition-all resize-none placeholder:text-brand-sub/60" />
 
               <button onClick={handleSubmit} disabled={submitting}
-                className="w-full h-12 bg-brand-accent text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:brightness-110 transition-all disabled:opacity-70">
+                className="w-full h-12 bg-brand-primary text-white rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-brand-primary-hover focus-visible:bg-brand-primary-hover transition-colors disabled:opacity-70">
                 {submitting ? <><div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />{siteContent.contact.sending}</> : <><Send size={16} />{siteContent.contact.submitButton}</>}
               </button>
             </div>
