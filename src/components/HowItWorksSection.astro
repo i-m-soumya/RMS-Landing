@@ -1,27 +1,24 @@
 ---
 const steps = [
-  { label: '01 / SCAN', title: 'Scan the table', text: 'A guest scans the QR code attached to their table.' },
-  { label: '02 / ORDER', title: 'Place an order', text: 'The guest browses the menu and places an order from their phone browser.' },
-  { label: '03 / PREPARE', title: 'Kitchen gets the order', text: 'The order appears in the live kitchen queue, where the team updates its status.' },
-  { label: '04 / SERVE & BILL', title: 'Serve and collect payment', text: 'The waiter confirms service, prepares the bill and tracks payment.' },
+  { title: 'Scan the table', text: 'A guest scans the QR code attached to their table.' },
+  { title: 'Place an order', text: 'The guest browses the menu and places an order from their phone browser.' },
+  { title: 'Kitchen gets the order', text: 'The order appears in the live kitchen queue, where the team updates its status.' },
+  { title: 'Serve and collect payment', text: 'The waiter confirms service, prepares the bill and tracks payment.' },
 ];
 ---
 
 <section id="how-it-works" class="workflow-section" aria-labelledby="how-title">
   <div class="container">
     <header class="workflow-header">
-      <p class="eyebrow">ONE CONNECTED FLOW</p>
       <h2 id="how-title">From the <em>first scan</em> to the final bill.</h2>
       <p>A single order moves through each handoff, with its status clear along the way.</p>
     </header>
-    <div class="timeline-rail" data-service-timeline>
-      <span class="timeline-progress" aria-hidden="true"></span>
+    <div class="timeline-rail">
       <ol class="timeline">
         {steps.map((step, index) => (
-          <li class="timeline-step reveal">
-            <span class="timeline-number mono" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+          <li class="timeline-step">
+            <span class="timeline-number" aria-hidden="true">{index + 1}</span>
             <div class="timeline-copy">
-              <span class="timeline-label mono">{step.label}</span>
               <h3>{step.title}</h3>
               <p>{step.text}</p>
             </div>
@@ -31,46 +28,6 @@ const steps = [
     </div>
   </div>
 </section>
-
-<script>
-  const timeline = document.querySelector<HTMLElement>('[data-service-timeline]');
-  if (timeline) {
-    const steps = Array.from(timeline.querySelectorAll<HTMLElement>('.timeline-step'));
-    const progress = timeline.querySelector<HTMLElement>('.timeline-progress');
-    const updateProgress = () => {
-      const activeIndex = steps.reduce((active, step, index) => step.classList.contains('is-visible') ? index : active, 0);
-      if (!progress) return;
-      if (window.matchMedia('(min-width: 768px)').matches) {
-        const railRect = timeline.getBoundingClientRect();
-        const firstRect = steps[0]?.getBoundingClientRect();
-        const activeRect = steps[activeIndex]?.getBoundingClientRect();
-        if (!firstRect || !activeRect) return;
-        progress.style.left = `${firstRect.left + 17 - railRect.left}px`;
-        progress.style.top = '17px';
-        progress.style.width = `${Math.max(0, activeRect.left + 17 - firstRect.left)}px`;
-        progress.style.height = '';
-      } else {
-        progress.style.width = '';
-        progress.style.left = '17px';
-        progress.style.top = '17px';
-        progress.style.height = `${Math.max(0, (steps[activeIndex]?.offsetTop || 0) + 17)}px`;
-      }
-    };
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('is-visible');
-        });
-        updateProgress();
-      }, { threshold: 0.3 });
-      steps.forEach((step) => observer.observe(step));
-    } else {
-      steps.forEach((step) => step.classList.add('is-visible'));
-    }
-    window.addEventListener('resize', updateProgress);
-    updateProgress();
-  }
-</script>
 
 <style>
   .workflow-section {

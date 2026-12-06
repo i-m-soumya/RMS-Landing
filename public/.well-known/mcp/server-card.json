@@ -1,9 +1,9 @@
 {
   "serverInfo": {
-    "name": "Restro360 public discovery",
+    "name": "Shyft public discovery",
     "version": "1.0.0"
   },
-  "description": "Restro360 does not currently expose an MCP server endpoint.",
+  "description": "Shyft does not currently expose an MCP server endpoint.",
   "transport": {
     "endpoint": "https://www.restro360.com/mcp",
     "protocol": "streamable-http"

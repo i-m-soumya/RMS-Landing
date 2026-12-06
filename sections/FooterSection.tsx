@@ -17,7 +17,7 @@ export default function FooterSection() {
           {/* Brand */}
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 mb-3">
-              <img src="/src/assets/restro360_logo.svg" alt="Restro360" className="h-10 w-auto max-w-none" />
+              <img src="/src/assets/shyft-brandings/shyft-logo.svg" alt="Shyft" className="h-10 w-auto max-w-none" />
             </div>
             <p className="text-white/80 text-xs leading-relaxed mb-4">{siteContent.footer.description}</p>
             {/* Social placeholders */}

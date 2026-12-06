@@ -15,12 +15,10 @@ const included = [
 <section id="pricing" class="pricing-section" aria-labelledby="pricing-title">
   <div class="container">
     <header class="pricing-heading">
-      <p class="eyebrow">SIMPLE PRICING</p>
       <h2 id="pricing-title">Start with a full restaurant workflow—not a limited trial.</h2>
     </header>
     <div class="pricing-composition">
       <div class="pricing-main">
-        <p class="mono pricing-overline">ONE PLAN · EVERYTHING CONNECTED</p>
         <p class="pricing-free">Start free<br />for 3 months</p>
         <p class="pricing-amount">₹599<span>/month</span></p>
         <p class="pricing-after">After the free first 3 months</p>
@@ -29,14 +27,11 @@ const included = [
         </a>
       </div>
       <div class="pricing-includes">
-        <div class="pricing-ticket-head mono"><span>INCLUDED IN YOUR WORKFLOW</span><span>08 ITEMS</span></div>
         <ul class="pricing-list">
-          {included.map((item, index) => (
-            <li><span class="mono">{String(index + 1).padStart(2, '0')}</span><b>{item}</b><i>✓</i></li>
+          {included.map((item) => (
+            <li><b>{item}</b><i aria-hidden="true">✓</i></li>
           ))}
         </ul>
-        <div class="receipt-rule" aria-hidden="true"></div>
-        <p class="pricing-receipt mono">QR · KOT · WAITER · BILL · REPORT</p>
       </div>
     </div>
   </div>

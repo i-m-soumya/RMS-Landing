@@ -12,11 +12,11 @@ import FAQSection from '../components/FAQSection.astro';
 import FinalCTASection from '../components/FinalCTASection.astro';
 import ContactSection from '../components/ContactSection.astro';
 import Footer from '../components/Footer.astro';
-import logoUrl from '../assets/restro360_logo.svg';
+import logoUrl from '../assets/shyft-brandings/shyft-logo.svg';
 import { CONTACT_EMAIL } from '../config';
 
-const title = 'Restro360 | Restaurant QR Ordering, Kitchen and GST Billing Software in India';
-const description = 'Restro360 connects QR ordering, kitchen workflow, staff roles and GST-ready billing for restaurants in India. Launching first in Kolkata.';
+const title = 'Shyft | Restaurant QR Ordering, Kitchen and GST Billing Software in India';
+const description = 'Shyft connects QR ordering, kitchen workflow, staff roles and GST-ready billing for restaurants across India.';
 const canonical = 'https://restro360.tech/';
 
 const structuredData = {
@@ -24,15 +24,15 @@ const structuredData = {
   '@graph': [
     {
       '@type': 'Organization',
-      name: 'Restro360',
+      name: 'Shyft',
       url: canonical,
       logo: new URL(logoUrl.src, canonical).href,
       email: CONTACT_EMAIL,
-      areaServed: { '@type': 'City', name: 'Kolkata' },
+      areaServed: { '@type': 'Country', name: 'India' },
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'Restro360',
+      name: 'Shyft',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Web',
       description,
@@ -44,13 +44,12 @@ const structuredData = {
 };
 ---
 
-<BaseLayout title={title} description={description} canonical={canonical}>
+<BaseLayout title={title} description={description} canonical={canonical} bodyClass="landing-body">
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   <Header />
   <main id="main-content">
     <HeroSection />
     <ProofStrip />
-    <ProductStorySection />
     <FeaturesSection />
     <HowItWorksSection />
     <RolesSection />
@@ -60,23 +59,4 @@ const structuredData = {
     <ContactSection />
   </main>
   <Footer />
-  <script>
-    const revealItems = document.querySelectorAll('.reveal');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    revealItems.forEach((element) => element.classList.add('reveal-pending'));
-
-    if (reducedMotion || !('IntersectionObserver' in window)) {
-      revealItems.forEach((element) => element.classList.add('is-visible'));
-    } else {
-      const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        });
-      }, { threshold: 0.15 });
-
-      revealItems.forEach((element) => revealObserver.observe(element));
-    }
-  </script>
 </BaseLayout>

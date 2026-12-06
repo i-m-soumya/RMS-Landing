@@ -1,6 +1,6 @@
-const agentMarkdown = `# Restro360
+const agentMarkdown = `# Shyft
 
-Restro360 is an all-in-one restaurant management platform for India, combining POS billing, live inventory, staff operations, reporting, and contactless QR ordering.
+Shyft is an all-in-one restaurant management platform for India, combining POS billing, live inventory, staff operations, reporting, and contactless QR ordering.
 
 ## Product
 

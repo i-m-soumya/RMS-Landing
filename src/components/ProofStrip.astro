@@ -4,18 +4,11 @@ const proof = [
   '₹599/month after the free period',
   '0 guest downloads',
   'GST-ready invoices',
-  'Live kitchen and guest status',
-  'Role-based access',
 ];
 ---
 
-<section class="service-ticker" id="proof-strip" aria-label="Restro360 product highlights">
-  <div class="ticker-track" aria-hidden="true">
-    {[...proof, ...proof].map((item, index) => (
-      <span class="ticker-item"><i>{String(index % proof.length + 1).padStart(2, '0')}</i>{item}<b></b></span>
-    ))}
+<section class="service-ticker" id="proof-strip" aria-label="Shyft product highlights">
+  <div class="container proof-grid">
+    {proof.map((item) => <p>{item}</p>)}
   </div>
-  <ul class="sr-only">
-    {proof.map((item) => <li>{item}</li>)}
-  </ul>
 </section>

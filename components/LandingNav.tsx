@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 import { LOGIN_URL, SIGNUP_URL } from '../src/config';
 
-const appName = 'Restro360';
+const appName = 'Shyft';
 
 const NAV_LINKS = [
   { label: 'Features', href: '#features' },
@@ -37,8 +37,8 @@ export default function LandingNav() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-2 font-bold text-xl text-brand-text" aria-label="Restro360 home">
-            <img src="/src/assets/restro360_logo.svg" alt="Restro360" className="h-10 w-auto max-w-none" />
+          <a href="/" className="flex items-center gap-2 font-bold text-xl text-brand-text" aria-label="Shyft home">
+            <img src="/src/assets/shyft-brandings/shyft-logo.svg" alt="Shyft" className="h-10 w-auto max-w-none" />
           </a>
 
           {/* Desktop Nav */}

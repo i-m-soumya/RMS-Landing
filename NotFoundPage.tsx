@@ -1,7 +1,7 @@
 import { Home, ArrowLeft, Search } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Restro360';
+const appName = import.meta.env.VITE_APP_NAME || 'Shyft';
 
 export default function NotFoundPage() {
   return (

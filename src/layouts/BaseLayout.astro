@@ -1,12 +1,14 @@
 ---
 import '../styles/index.css';
 import CookieConsent from '../components/CookieConsent.astro';
+import faviconUrl from '../assets/shyft-brandings/shyft-icon.svg';
 
 const {
   title,
   description,
   canonical = 'https://restro360.tech/',
   noindex = false,
+  bodyClass = '',
 } = Astro.props;
 ---
 
@@ -21,22 +23,22 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Restro360" />
+    <meta property="og:site_name" content="Shyft" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content="https://restro360.tech/og-image.svg" />
-    <meta property="og:image:alt" content="Restro360 restaurant operations software" />
+    <meta property="og:image:alt" content="Shyft restaurant operations software" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content="https://restro360.tech/og-image.svg" />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={faviconUrl.src} />
     <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-tight-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
   </head>
-  <body>
+  <body class={bodyClass}>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <slot />
     <script>

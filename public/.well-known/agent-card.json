@@ -1,5 +1,5 @@
 {
-  "name": "Restro360",
+  "name": "Shyft",
   "version": "1.0.0",
   "description": "Restaurant management software for billing, inventory, staff operations, reporting, and QR ordering.",
   "supportedInterfaces": [
@@ -24,7 +24,7 @@
     {
       "id": "restaurant-management-overview",
       "name": "Restaurant management overview",
-      "description": "Provides product information about Restro360 restaurant operations software."
+      "description": "Provides product information about Shyft restaurant operations software."
     }
   ]
 }

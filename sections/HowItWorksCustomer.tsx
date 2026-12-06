@@ -18,7 +18,7 @@ export default function HowItWorksCustomer() {
             One Connected View for Every Outlet
           </h2>
           <p className="text-brand-sub max-w-md mx-auto">
-            From the counter to the kitchen, Restro360 keeps daily operations moving in one place.
+            From the counter to the kitchen, Shyft keeps daily operations moving in one place.
           </p>
         </div>
 

@@ -1,9 +1,8 @@
 ---
 const roles = [
-  { key: 'owner', name: 'Owner', initials: 'OW', tools: ['reports', 'stock', 'billing', 'access'], capability: 'Review business summary reports · Manage stock and availability · Oversee billing · Control team access' },
-  { key: 'manager', name: 'Manager', initials: 'MG', tools: ['team', 'kitchen', 'orders', 'stock'], capability: 'Manage staff roles · Coordinate waiter and kitchen work · Follow order status · Review stock alerts' },
-  { key: 'waiter', name: 'Waiter', initials: 'WT', tools: ['waiter', 'orders', 'tables', 'billing'], capability: 'Use the waiter app · Follow guest orders · Coordinate table service · Confirm bills and payment status' },
-  { key: 'kitchen', name: 'Kitchen', initials: 'KT', tools: ['kot', 'preparation', 'ready'], capability: 'Receive live kitchen orders · Follow KOT workflow · Update preparation status · Mark orders ready' },
+  { key: 'manager', name: 'Manager', tools: ['reports', 'stock', 'billing', 'access', 'team', 'kitchen', 'orders', 'tables'], capability: 'Manage staff roles · Review reports and stock · Coordinate orders and billing · Control team access' },
+  { key: 'waiter', name: 'Waiter', tools: ['waiter', 'orders', 'tables', 'billing'], capability: 'Use the waiter app · Follow guest orders · Coordinate table service · Confirm bills and payment status' },
+  { key: 'chief', name: 'Chief', tools: ['kot', 'preparation', 'ready'], capability: 'Receive live kitchen orders · Follow KOT workflow · Update preparation status · Mark orders ready' },
 ];
 const modules = [
   { key: 'reports', name: 'Business summaries', icon: '↗' },
@@ -24,7 +23,6 @@ const modules = [
 <section class="roles-section" id="roles" aria-labelledby="roles-title">
   <div class="container">
     <div class="roles-intro">
-      <p class="eyebrow">ROLE-BASED WORKSPACE</p>
       <h2 id="roles-title">Everyone sees what they need.<br /><em>Nothing they don’t.</em></h2>
       <p>Access controls limit what each role can see and do.</p>
     </div>
@@ -43,20 +41,19 @@ const modules = [
             data-tools={role.tools.join(',')}
             data-capability={role.capability}
           >
-            <span class="role-initials mono">{role.initials}</span><span>{role.name}</span><span class="role-arrow">↗</span>
+            <span>{role.name}</span>
           </button>
         ))}
       </div>
-      <div class="role-access-panel" id="role-access-panel" role="tabpanel" aria-labelledby="role-tab-owner" tabindex="0">
+      <div class="role-access-panel" id="role-access-panel" role="tabpanel" aria-labelledby="role-tab-manager" tabindex="0">
         <div class="access-panel-heading">
-          <div><span class="mono">ACCESS PROFILE / <b data-selected-role>OWNER</b></span><h3>Workspace access</h3></div>
-          <span class="access-key"><i></i> AVAILABLE</span>
+          <div><h3>Workspace access</h3><span data-selected-role>Manager</span></div>
         </div>
         <p class="role-capability" data-role-capability>{roles[0].capability}</p>
         <div class="module-grid">
           {modules.map((module) => (
             <div class="module-item" data-module={module.key} data-access={roles[0].tools.includes(module.key)}>
-              <span class="module-icon" aria-hidden="true">{module.icon}</span><span>{module.name}</span><i class="module-check" aria-hidden="true">✓</i>
+              <span>{module.name}</span><i class="module-check" aria-hidden="true">✓</i>
             </div>
           ))}
         </div>

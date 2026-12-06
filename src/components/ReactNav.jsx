@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { LOGIN_URL, SIGNUP_URL } from '../config';
+import logoAsset from '../assets/shyft-brandings/shyft-logo.svg';
 
-export default function ReactNav({ links = [], logoUrl = '/favicon.svg', signupLabel = 'Start free for 3 months' }) {
+export default function ReactNav({ links = [], logoUrl = logoAsset, signupLabel = 'Start free for 3 months' }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
 
@@ -29,8 +30,8 @@ export default function ReactNav({ links = [], logoUrl = '/favicon.svg', signupL
     <nav className="nav-shell fixed inset-x-0 top-0 z-50" aria-label="Main navigation">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="flex h-16 items-center justify-between">
-          <a href="#top" className="nav-logo-wrap flex items-center gap-2" aria-label="Restro360 home">
-            <img src={logoUrl} alt="Restro360" className="h-10 w-auto max-w-none" />
+          <a href="#top" className="nav-logo-wrap flex items-center gap-2" aria-label="Shyft home">
+            <img src={logoUrl} alt="Shyft" className="h-10 w-auto max-w-none" />
           </a>
 
           <div className="hidden items-center gap-5 lg:flex">

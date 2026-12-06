@@ -1,6 +1,6 @@
 ---
-import logoUrl from '../assets/restro360_logo.svg';
-import { CONTACT_EMAIL, LOGIN_URL, RESTAURANT_CONSOLE_URL, SIGNUP_URL, WAITER_APP_URL } from '../config';
+import logoUrl from '../assets/shyft-brandings/shyft-logo.svg';
+import { CONTACT_EMAIL, CONTACT_PHONE, LOGIN_URL, RESTAURANT_CONSOLE_URL, SIGNUP_URL, WAITER_APP_URL } from '../config';
 
 const currentYear = new Date().getFullYear();
 ---
@@ -9,8 +9,8 @@ const currentYear = new Date().getFullYear();
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" aria-label="Restro360 home">
-          <img src={logoUrl.src} alt="Restro360" width="120" height="40" loading="lazy" />
+        <a href="/" aria-label="Shyft home">
+          <img src={logoUrl.src} alt="Shyft" width="120" height="55" loading="lazy" />
         </a>
         <p>Restaurant management for QR ordering, kitchen workflow, staff roles, billing, stock, and business summaries.</p>
       </div>
@@ -38,6 +38,7 @@ const currentYear = new Date().getFullYear();
         <h2>Contact</h2>
         <ul>
           <li><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+          <li><a href="tel:+918900264577">{CONTACT_PHONE}</a></li>
           <li><button class="footer-cookie" type="button" data-cookie-settings>Cookie settings</button></li>
           <li><a href={SIGNUP_URL}>Start free for 3 months</a></li>
           <li><a href={LOGIN_URL}>Log in</a></li>
@@ -45,8 +46,7 @@ const currentYear = new Date().getFullYear();
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© {currentYear} Restro360</span>
-      <span>Serving restaurants in Kolkata first</span>
+      <span>© {new Date().getFullYear()} Shyft</span>
     </div>
   </div>
 </footer>

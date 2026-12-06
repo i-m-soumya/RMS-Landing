@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './tokens.css';
 @import './global.css';
+@import '../../styles/landing.css';
 
 @source '../**/*.{astro,html,js,jsx,ts,tsx}';
 @source '../../**/*.{astro,html,js,jsx,ts,tsx}';

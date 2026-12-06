@@ -1,5 +1,5 @@
 ---
-import logoUrl from '../assets/restro360_logo.svg';
+import logoUrl from '../assets/shyft-brandings/shyft-logo.svg';
 import { LOGIN_URL, SIGNUP_URL } from '../config';
 
 const links = [
@@ -14,15 +14,14 @@ const links = [
 
 <header class="site-header" data-site-header>
   <div class="container header-inner">
-    <a class="header-logo" href="/" aria-label="Restro360 home">
-      <img src={logoUrl.src} alt="Restro360" width="120" height="40" />
+    <a class="header-logo" href="/" aria-label="Shyft home">
+      <img src={logoUrl.src} alt="Shyft" width="120" height="55" />
     </a>
     <a class="mobile-start-cta" href={SIGNUP_URL}>Start free</a>
     <nav class="desktop-nav" aria-label="Main navigation">
       {links.map(({ label, href }) => <a href={href}>{label}</a>)}
-      <a class="button button-primary" href={SIGNUP_URL}>Start free for 3 months</a>
-      <a class="button button-secondary" href={SIGNUP_URL}>Book a Free Demo</a>
       <a class="button button-secondary" href={LOGIN_URL}>Log in</a>
+      <a class="button button-primary" href={SIGNUP_URL}>Start free for 3 months</a>
     </nav>
     <button
       class="header-menu-button"
@@ -33,7 +32,10 @@ const links = [
       data-menu-button
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
-        <path d="M4 6h16M4 12h16M4 18h16" />
+        <rect x="4" y="4" width="6" height="6" rx="1.5" />
+        <rect x="14" y="4" width="6" height="6" rx="1.5" />
+        <rect x="4" y="14" width="6" height="6" rx="1.5" />
+        <rect x="14" y="14" width="6" height="6" rx="1.5" />
       </svg>
     </button>
   </div>
@@ -41,8 +43,6 @@ const links = [
     <div class="mobile-nav-inner">
       {links.map(({ label, href }) => <a href={href} data-menu-link>{label}</a>)}
       <div class="mobile-nav-actions">
-        <a class="button button-primary" href={SIGNUP_URL}>Start free for 3 months</a>
-        <a class="button button-secondary" href={SIGNUP_URL}>Book a Free Demo</a>
         <a class="button button-secondary" href={LOGIN_URL}>Log in</a>
       </div>
     </div>
@@ -75,10 +75,6 @@ const links = [
         menuButton.focus();
       }
     });
-
-    const syncHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
-    syncHeader();
-    window.addEventListener('scroll', syncHeader, { passive: true });
 
     const navLinks = Array.from(header.querySelectorAll<HTMLAnchorElement>('.desktop-nav a[href^="#"]'));
     const observedSections = navLinks

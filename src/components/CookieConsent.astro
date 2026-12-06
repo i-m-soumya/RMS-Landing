@@ -16,8 +16,14 @@
       <p class="cookie-consent-status" role="status" aria-live="polite" data-consent-status></p>
     </div>
     <div class="cookie-consent-actions">
-      <button class="cookie-button cookie-button-secondary" type="button" data-consent="necessary">Accept necessary</button>
-      <button class="cookie-button cookie-button-primary" type="button" data-consent="all">Accept all</button>
+      <button class="cookie-button cookie-button-secondary" type="button" data-consent="necessary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        Accept necessary
+      </button>
+      <button class="cookie-button cookie-button-primary" type="button" data-consent="all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-2.9 8.1-7 10-4.1-1.9-7-5.4-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+        Accept all
+      </button>
     </div>
   </div>
 </div>
@@ -52,8 +58,12 @@
   .cookie-consent-status { padding-top: 6px; color: var(--primary-hover) !important; }
   .cookie-consent-actions { display: grid; gap: 8px; }
   .cookie-button {
+    display: inline-flex;
     width: 100%;
     min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
     border: 1px solid var(--border-tint);
     border-radius: var(--radius-button);
     padding: 8px 14px;
@@ -61,6 +71,7 @@
     font-weight: 600;
     cursor: pointer;
   }
+  .cookie-button svg { width: 18px; height: 18px; }
   .cookie-button-primary { background: var(--primary); color: var(--white); }
   .cookie-button-primary:hover,
   .cookie-button-primary:focus-visible { background: var(--primary-hover); }

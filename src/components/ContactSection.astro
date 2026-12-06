@@ -1,18 +1,17 @@
 ---
 import ContactForm from './ContactForm.jsx';
-import { CONTACT_EMAIL } from '../config';
+import { CONTACT_EMAIL, CONTACT_PHONE } from '../config';
 ---
 
 <section id="contact" class="contact-section" aria-labelledby="contact-title">
   <div class="container contact-grid">
-    <div class="contact-copy reveal">
-      <p class="eyebrow">CONTACT</p>
+    <div class="contact-copy">
       <h2 id="contact-title">Tell us how your restaurant works.</h2>
       <p>Reach our team with a question or book a free product demo.</p>
       <p><a class="contact-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-      <p>Serving restaurants in Kolkata first</p>
+      <p><a class="contact-phone" href={`tel:${CONTACT_PHONE.replace(/\s+/g, '')}`}>{CONTACT_PHONE}</a></p>
     </div>
-    <div class="reveal">
+    <div>
       <ContactForm client:idle />
     </div>
   </div>
@@ -50,7 +49,8 @@ import { CONTACT_EMAIL } from '../config';
     line-height: 1.65;
   }
 
-  .contact-copy .contact-email {
+  .contact-copy .contact-email,
+  .contact-copy .contact-phone {
     color: var(--primary-hover);
     font-size: 1.02rem;
     text-decoration: underline;

@@ -108,7 +108,7 @@ export default function LandingPage() {
       </Helmet>
 
       <LandingNav />
-      <main aria-label="Restro360 product overview">
+      <main aria-label="Shyft product overview">
         <HeroSection />
 
         <Suspense fallback={<div aria-hidden="true" className="h-40" />}>

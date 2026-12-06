@@ -6,11 +6,11 @@ const questions = [
   },
   {
     question: 'What happens after 3 months?',
-    answer: 'After the free first three months, Restro360 continues at ₹599 per month.',
+    answer: 'After the free first three months, Shyft continues at ₹599 per month.',
   },
   {
     question: 'Is billing GST-ready?',
-    answer: 'Yes. Restro360 helps restaurant teams prepare GST-ready bills and show a payment QR to guests.',
+    answer: 'Yes. Shyft helps restaurant teams prepare GST-ready bills and show a payment QR to guests.',
   },
   {
     question: 'Which devices work?',
@@ -18,19 +18,19 @@ const questions = [
   },
   {
     question: 'How do staff roles work?',
-    answer: 'Owners and managers can assign role-based access so waiters, kitchen staff, managers, and owners only see the tools relevant to their work.',
+    answer: 'Managers can assign role-based access so waiters and chiefs only see the tools relevant to their work.',
   },
   {
     question: 'How do I get help?',
-    answer: 'Contact the Restro360 team at support@restro360.tech for product questions, onboarding help, or to book a demo.',
+    answer: 'Contact the Shyft team at support@restro360.tech for product questions, onboarding help, or to book a demo.',
   },
   {
     question: 'Can I manage access for multiple staff members?',
-    answer: 'Owners and managers can use role-based access to give waiters, kitchen staff, managers, and owners the tools relevant to their work.',
+    answer: 'Managers can use role-based access to give waiters and chiefs the tools relevant to their work.',
   },
   {
     question: 'How can I get started?',
-    answer: 'Start with the free three-month offer, or contact the Restro360 team to book a product demo.',
+    answer: 'Start with the free three-month offer, or contact the Shyft team to book a product demo.',
   },
 ];
 ---
@@ -38,11 +38,10 @@ const questions = [
 <section id="faq" class="faq-section" aria-labelledby="faq-title">
   <div class="container">
     <header class="faq-header">
-      <p class="eyebrow">QUESTIONS, ANSWERED</p>
       <h2 id="faq-title">Everything you need to know before <em>getting started.</em></h2>
-      <p class="faq-intro-copy">From getting started to managing your restaurant's daily operations, here are answers to common questions about Restro360.</p>
+      <p class="faq-intro-copy">From getting started to managing your restaurant's daily operations, here are answers to common questions about Shyft.</p>
     </header>
-    <div class="faq-list reveal" data-faq-list>
+    <div class="faq-list" data-faq-list>
       {questions.map((item, index) => (
         <article class="faq-item">
           <h3>
@@ -64,6 +63,7 @@ const questions = [
             aria-labelledby={`faq-trigger-${index}`}
             aria-hidden={index === 0 ? 'false' : 'true'}
             inert={index === 0 ? undefined : true}
+            hidden={index !== 0}
             style={index === 0 ? 'height:auto' : 'height:0'}
           >
             <div class="faq-panel-inner"><p>{item.answer}</p></div>
@@ -88,25 +88,19 @@ const questions = [
           item.setAttribute('aria-expanded', 'false');
           panel.setAttribute('aria-hidden', 'true');
           panel.inert = true;
-          panel.style.height = `${panel.scrollHeight}px`;
-          panel.classList.remove('is-open');
-          requestAnimationFrame(() => { panel.style.height = '0px'; });
+          panel.hidden = true;
+          panel.style.height = '0px';
         });
 
         if (!wasOpen) {
           const panel = panels[index];
           if (!panel) return;
           panel.inert = false;
+          panel.hidden = false;
           panel.setAttribute('aria-hidden', 'false');
           panel.classList.add('is-open');
           button.setAttribute('aria-expanded', 'true');
-          panel.style.height = `${panel.scrollHeight}px`;
-          panel.addEventListener('transitionend', function onTransitionEnd(event) {
-            if (event.propertyName === 'height' && button.getAttribute('aria-expanded') === 'true') {
-              panel.style.height = 'auto';
-              panel.removeEventListener('transitionend', onTransitionEnd);
-            }
-          });
+          panel.style.height = 'auto';
         }
       });
     });
